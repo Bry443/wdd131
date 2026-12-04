@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D&D Mapper</title>
+    <link rel="stylesheet" href="./styles/ddmapper.css" defer>
+    <script src="./scripts/ddmapper.js" defer></script>
+</head>
+<body>
+    <header>
+        <div id="toolbox">
+            <div class="tool-container">
+                <h1>Enable Selection</h1>
+                <button id="centerEnableButton" aria-pressed="true">Center</button>
+                <button id="edgeEnableButton" aria-pressed="true">Edges</button>
+                
+            </div>
+            <div class="tool-container">
+                <h1>Board Size</h1>
+                <div id="board-size-inputs">
+                    <input id="boardSizeX" name="boardSizeX" type="number" min="1" max="30" step="1" placeholder="10" required />
+                    <p>x</p>
+                    <input id="boardSizeY" name="boardSizeY" type="number" min="1" max="30" step="1" placeholder="10" required />
+                </div>
+                <button id="setBoardSizeButton">Set Board Size</button>
+            </div>
+            <div class="tool-container">
+                <h1>Bezel</h1>
+                <button id="roundEdgesButton" type="button" aria-pressed="false">Round Edge</button>
+            </div>
+            <div class="tool-container">
+                <h1>Insert Image</h1>
+                <div id="image1-container">
+                    <input type="file" id="imageUpload" name="image" accept="image/*">
+                    <img id="preview" alt="Image preview" style="width: 50px; height: 50px;display: none;">
+                    <button id="removeButton">Remove</button>
+                </div>
+            </div>
+            <div class="tool-container">
+                <h1>Show Toolbar</h1>
+                <button id="revealToolbarButton">Hide</button>
+            </div>
+        </div>
+    </header>
+    <main>
+        <div id="board-container">
+
+        </div>
+    </main>
+    <footer>
+        <img src="./images/DDMapperLogo.png" alt="D and D Mapper Logo image" />
+        <p>Created by Brycen Taylor</p>
+    </footer>
+</body>
+</html>

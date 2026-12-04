@@ -1,0 +1,114 @@
+/* HEADER */
+body {
+    background: #143642;
+}
+
+#toolbox {
+    display: flex;
+    align-items: stretch;
+    background: #0F8B8D;
+    border: 1px solid #ccc;
+    justify-content: space-between;
+}
+
+.tool-container {
+    padding: 10px;
+    flex: 1;
+    display: grid;
+    border: 1px solid #ccc;
+}
+
+.tool-container h1 {
+    text-align: center;
+    color: white;
+    -webkit-text-stroke: 1px #EC9A29;
+}
+
+#image1-container {
+    display: flex;
+}
+
+#centerEnableButton[aria-pressed="true"], 
+#edgeEnableButton[aria-pressed="true"], 
+#roundEdgesButton[aria-pressed="true"]{
+    background: #143642;
+    color: white;
+}
+
+/* MAIN */
+
+
+/* BOARD and SQUARES */
+
+#board-container {
+    display: grid;
+    grid-template-columns: repeat(var(--board-columns, 3), 40px);
+    grid-template-rows: repeat(var(--board-rows, 3), 40px);
+    width: max-content;
+    gap: 5px;
+    border: 1px solid #ccc;
+    background: white;
+    padding: 10px;
+    margin-top: 10px;
+}
+
+#board-size-inputs {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.boardSquare {
+    position: relative;
+}
+
+.squareCenter {
+    position: absolute;
+    inset: 8px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.squareSide {
+    position: absolute;
+    padding: 0;
+    border: 0;
+    background: #bbb;
+    background: #DAD2D8;
+    cursor: pointer;
+}
+
+.squareSide[data-side="top"],
+.squareSide[data-side="bottom"] {
+    left: 8px;
+    right: 8px;
+    height: 8px;
+}
+
+.squareSide[data-side="top"] { top: 0; }
+.squareSide[data-side="bottom"] { bottom: 0; }
+
+.squareSide[data-side="left"],
+.squareSide[data-side="right"] {
+    top: 8px;
+    bottom: 8px;
+    width: 8px;
+}
+
+.squareSide[data-side="left"] { left: 0; }
+.squareSide[data-side="right"] { right: 0; }
+
+.squareSide.is-active {
+    background: #143642;
+}
+
+.squareSide.is-rounded {
+    border-radius: 30%;
+}
+
+.squareCenter.is-active {
+    background: #A8201A;
+}
+
