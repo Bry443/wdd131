@@ -1,30 +1,74 @@
 const selectionMode = {
     center: true,
-    edges: true
+    insertIcon: false,
+    edges: true,
+    roundEdges: false
 };
-let roundEdgesEnabled = false;
+
 var boardSizeX = document.querySelector('#boardSizeX');
 var boardSizeY = document.querySelector('#boardSizeY');
 let boardContainer = document.querySelector("#board-container");
-const imageUpload = document.querySelector('#imageUpload');
-const preview = document.getElementById('preview');
-const removeImageButton = document.querySelector('#removeButton');
-let imageUrl = null;
+let selectedIcon = null;
 
-document.querySelector('#roundEdgesButton').addEventListener('click', function () {
-    roundEdgesEnabled = !roundEdgesEnabled;
-    this.setAttribute('aria-pressed', roundEdgesEnabled);
-});
+const icons = [
+	{
+        name: 'Friendly Face',
+		image: './images/happy.png'
+    },
+    {
+        name: 'Treasure Chest',
+		image: './images/treasure_chest.jpg'
+    }
+]
 
 document.querySelector('#centerEnableButton').addEventListener('click', function () {
     selectionMode.center = !selectionMode.center;
     this.setAttribute('aria-pressed', selectionMode.center);
 });
 
+document.querySelector('#centerIconsEnableButton').addEventListener('click', function () {
+    selectionMode.insertIcon = !selectionMode.insertIcon;
+    this.setAttribute('aria-pressed', selectionMode.insertIcon);
+});
+
 document.querySelector('#edgeEnableButton').addEventListener('click', function () {
     selectionMode.edges = !selectionMode.edges;
     this.setAttribute('aria-pressed', selectionMode.edges);
 });
+
+document.querySelector('#roundEdgesButton').addEventListener('click', function () {
+    selectionMode.roundEdges = !selectionMode.roundEdges;
+    this.setAttribute('aria-pressed', selectionMode.roundEdges);
+});
+
+const iconSelectionContainer = document.querySelector('#icon-selection-container');
+iconSelectionContainer.addEventListener('click', function (event) {
+    const button = event.target.closest('[data-icon-index]');
+    if (!button || !iconSelectionContainer.contains(button)) return;
+
+    const icon = icons[Number(button.dataset.iconIndex)];
+    if (!icon) return;
+
+    selectedIcon = selectedIcon === icon ? null : icon;
+    iconSelectionContainer.querySelectorAll('[data-icon-index]').forEach(iconButton => {
+        const isSelected = icons[Number(iconButton.dataset.iconIndex)] === selectedIcon;
+        iconButton.setAttribute('aria-pressed', String(isSelected));
+    });
+    console.log(selectedIcon);
+});
+
+function renderIcons() {
+    const iconSelectionContainer = document.querySelector('#icon-selection-container');
+    iconSelectionContainer.innerHTML = '';
+    icons.forEach((icon, index) => {
+        let html = `
+        <button data-icon-index="${index}" type="button" aria-pressed="false">
+            <img class="icon-image" src="${icon.image}" alt="${icon.name}">
+        </button>`;
+        iconSelectionContainer.innerHTML += html;
+    })
+    
+}
 
 function renderBoard(columns, rows) {
     boardContainer.style.setProperty('--board-columns', columns);
@@ -35,8 +79,10 @@ function renderBoard(columns, rows) {
         terrain: 'empty'
     }));
     boardContainer.innerHTML = cells.map(cell =>
-        `<div class="boardSquare" data-row="${cell.row}" data-column="${cell.column}">
-            <button type="button" class="squareCenter" data-side="center" aria-label="Select square center"></button>
+        `<div class="boardCellObject" data-row="${cell.row}" data-column="${cell.column}">
+            <button type="button" class="squareCenter" data-side="center" aria-label="Select square center">
+                <img class="squareImage" alt="" hidden>
+            </button>
             <button class="squareSide" data-side="top" aria-label="Top edge"></button>
             <button class="squareSide" data-side="right" aria-label="Right edge"></button>
             <button class="squareSide" data-side="bottom" aria-label="Bottom edge"></button>
@@ -53,33 +99,6 @@ document.querySelector('#setBoardSizeButton').addEventListener('click', function
     renderBoard(boardSizeX.valueAsNumber, boardSizeY.valueAsNumber);
 });
 
-imageUpload.addEventListener('change', function () {
-    const file = this.files[0];
-    if (!file) return;
-
-    if (!file.type.startsWith('image/')) {
-        alert('Please choose an image file.');
-        this.value = '';
-        return;
-    }
-
-    if (imageUrl) URL.revokeObjectURL(imageUrl);
-    imageUrl = URL.createObjectURL(file);
-    preview.src = imageUrl;
-    preview.style.display = 'block';
-});
-
-removeImageButton.addEventListener('click', function () {
-    boardContainer.style.backgroundImage = '';
-
-    if (imageUrl) {
-        URL.revokeObjectURL(imageUrl);
-        imageUrl = null;
-        preview.src = imageUrl;
-    }
-
-    imageUpload.value = '';
-});
 
 // Clicking on the Board Squares
 boardContainer.addEventListener('click', function (event) {
@@ -90,19 +109,33 @@ boardContainer.addEventListener('click', function (event) {
     if (isCenter && !selectionMode.center) return;
     if (!isCenter && !selectionMode.edges) return;
 
-    if (!isCenter && roundEdgesEnabled) {
+    // Round edge and break from highlighting edge
+    if (!isCenter && selectionMode.roundEdges) {
         button.classList.toggle('is-rounded');
+        return;
+    }
+    if (isCenter && selectionMode.insertIcon) {
+        if (!selectedIcon) {
+            button.innerHTML = `<img class="squareImage" src="" alt="" hidden>`;
+            console.log("No icon selected");
+            return;
+        }
+        button.innerHTML = `<img class="squareImage" src="${selectedIcon.image}" alt="${selectedIcon.name}">`;
+        console.log("insert icon and return");
         return;
     }
 
     button.classList.toggle('is-active');
 
-    const square = button.closest('.boardSquare');
+    const square = button.closest('.boardCellObject');
     // testing log square location and button type
     console.log(square.dataset.row, square.dataset.column, button.dataset.side);
 });
 
+
+
 function init() {
+    renderIcons();
     renderBoard(10, 10);
 }
 

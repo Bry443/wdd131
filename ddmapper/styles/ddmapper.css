@@ -9,6 +9,7 @@ body {
     background: #0F8B8D;
     border: 1px solid #ccc;
     justify-content: space-between;
+    max-height: 100%;
 }
 
 .tool-container {
@@ -20,23 +21,44 @@ body {
 
 .tool-container h1 {
     text-align: center;
+    font-size: 1.25em;
+    margin: 0em;
     color: white;
     -webkit-text-stroke: 1px #EC9A29;
 }
 
-#image1-container {
+.buttonsContainer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 5px;
+    gap: 10px;
+}
+
+#icon-selection-container {
     display: flex;
 }
 
+.icon-image {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    margin-right: 5px;
+}
+
+#roundEdgesButton {
+    border-radius: 20%;
+}
+
 #centerEnableButton[aria-pressed="true"], 
+#centerIconsEnableButton[aria-pressed="true"],
 #edgeEnableButton[aria-pressed="true"], 
-#roundEdgesButton[aria-pressed="true"]{
+#roundEdgesButton[aria-pressed="true"],
+#icon-selection-container button[aria-pressed="true"] {
     background: #143642;
     color: white;
 }
 
 /* MAIN */
-
 
 /* BOARD and SQUARES */
 
@@ -59,7 +81,7 @@ body {
     margin-bottom: 10px;
 }
 
-.boardSquare {
+.boardCellObject {
     position: relative;
 }
 
@@ -69,6 +91,13 @@ body {
     border: 0;
     background: transparent;
     cursor: pointer;
+}
+
+.squareImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
 }
 
 .squareSide {
@@ -112,3 +141,30 @@ body {
     background: #A8201A;
 }
 
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 10px;
+    margin-top: 10px;
+    background: #0F8B8D;
+    border: 1px solid #ccc;
+}
+
+footer img {
+    width: 200px;
+}
+
+/* RESPONSIVE */
+@media screen and (min-width: 600px) {
+    .tool-container h1 {
+        font-size: 2em;
+        margin: 1em;
+        max-width: 100%;
+        }
+    footer {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
