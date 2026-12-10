@@ -13,6 +13,20 @@ let boardCells = [];
 const toolbox = document.querySelector('#toolbox');
 const revealToolbarButton = document.querySelector('#revealToolbarButton');
 const iconSelectionContainer = document.querySelector('#icon-selection-container');
+const largeBoardTargetsButton = document.querySelector('#largeBoardTargetsButton');
+
+
+
+largeBoardTargetsButton.addEventListener('click', function () {
+    const isEnabled = this.getAttribute('aria-pressed') !== 'true';
+    boardContainer.classList.toggle('accessibility-mode', isEnabled);
+    this.setAttribute('aria-pressed', String(isEnabled));
+    if (largeBoardTargetsButton.innerHTML === "Large Board Buttons") {
+        largeBoardTargetsButton.innerHTML = "Small Board Buttons";
+    } else {
+        largeBoardTargetsButton.innerHTML = "Large Board Buttons";
+    }
+});
 
 const icons = [
 	{
@@ -196,6 +210,10 @@ boardContainer.addEventListener('click', function (event) {
 function init() {
     renderIcons();
     renderBoard(10, 10);
+    boardContainer.classList.toggle(
+        'accessibility-mode',
+        largeBoardTargetsButton.getAttribute('aria-pressed') === 'true'
+    );
 }
 
 init();

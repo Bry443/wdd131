@@ -1,4 +1,7 @@
 /* BODY */
+h1 {
+    font-family: Georgia, serif;
+}
 
 body {
     background: #143642;
@@ -13,8 +16,9 @@ body {
 #toolbox {
     display: flex;
     align-items: stretch;
-    background: #0F8B8D;
-    border: 1px solid #ccc;
+    background: white;
+    border: 1px solid black;
+    /* border: 1px solid #ccc; */
     justify-content: space-between;
     max-height: 100%;
     position: relative;
@@ -51,8 +55,17 @@ body {
     text-align: center;
     font-size: 1.25em;
     margin: 0em;
-    color: white;
-    -webkit-text-stroke: 1px #EC9A29;
+    color: #A8201A;
+    -webkit-text-stroke: 1px black;
+    /* yellow #EC9A29     red #A8201A   lightblue #0F8B8D*/
+}
+
+.tool-container button {
+    margin: 0;
+    padding: 5px;
+    border: 1px solid #000000;
+    background: #DAD2D8;
+    cursor: pointer;
 }
 
 .buttonsContainer {
@@ -60,6 +73,14 @@ body {
     justify-content: space-between;
     margin-top: 0;
     gap: 10px;
+}
+
+.buttonsContainer button {
+    flex: 1;
+    padding: 5px;
+    border: 1px solid #000000;
+    background: #DAD2D8;
+    cursor: pointer;
 }
 
 #roundEdgesButton {
@@ -93,10 +114,23 @@ body {
 
 #revealToolbarButton {
     position: absolute;
+    flex: 1;
+    margin-top: 10px;
+    height: 30px;
     right: 0;
-    bottom: 0;
+    bottom: -10px;
     transform: translateY(50%);
     z-index: 1;
+}
+
+#revealToolbarButton[aria-expanded="true"]::after {
+    content: " ▲";
+}
+#revealToolbarButton[aria-expanded="false"] {
+    margin-top: 0;
+}
+#revealToolbarButton[aria-expanded="false"]::after {
+    content: " ▼";
 }
 
 /* MAIN */
@@ -108,9 +142,10 @@ main {
 /* BOARD and SQUARES */
 
 #board-container {
+    --cell-size: 40px;
     display: grid;
-    grid-template-columns: repeat(var(--board-columns, 3), 40px);
-    grid-template-rows: repeat(var(--board-rows, 3), 40px);
+    grid-template-columns: repeat(var(--board-columns, 3), var(--cell-size));
+    grid-template-rows: repeat(var(--board-rows, 3), var(--cell-size));
     width: max-content;
     max-width: calc(100vw - 20px);
     overflow-x: auto;
@@ -188,6 +223,81 @@ main {
 
 .squareCenter.is-active {
     background: #A8201A;
+}
+
+/* LARGE BOARD */
+#largeBoardTargetsButton[aria-pressed="true"] {
+    background: #143642;
+    color: white;
+}
+
+#board-container.accessibility-mode {
+    --cell-size: 132px;
+    --target-size: 44px;
+}
+
+#board-container.accessibility-mode .squareCenter {
+    inset: var(--target-size);
+    border: 1px dotted black;
+}
+
+#board-container.accessibility-mode .squareSide {
+    background: transparent;
+}
+
+#board-container.accessibility-mode .squareSide::before {
+    content: "";
+    position: absolute;
+    background: #DAD2D8;
+}
+
+#board-container.accessibility-mode .squareSide[data-side="top"],
+#board-container.accessibility-mode .squareSide[data-side="bottom"] {
+    left: var(--target-size);
+    right: var(--target-size);
+    height: var(--target-size);
+}
+
+#board-container.accessibility-mode .squareSide[data-side="left"],
+#board-container.accessibility-mode .squareSide[data-side="right"] {
+    top: var(--target-size);
+    bottom: var(--target-size);
+    width: var(--target-size);
+}
+
+#board-container.accessibility-mode .squareSide[data-side="top"]::before,
+#board-container.accessibility-mode .squareSide[data-side="bottom"]::before {
+    left: 0;
+    right: 0;
+    height: 15px;
+}
+
+#board-container.accessibility-mode .squareSide[data-side="top"]::before { top: 0; }
+#board-container.accessibility-mode .squareSide[data-side="bottom"]::before { bottom: 0; }
+
+#board-container.accessibility-mode .squareSide[data-side="left"]::before,
+#board-container.accessibility-mode .squareSide[data-side="right"]::before {
+    top: 0;
+    bottom: 0;
+    width: 15px;
+}
+
+#board-container.accessibility-mode .squareSide[data-side="left"]::before { left: 0; }
+#board-container.accessibility-mode .squareSide[data-side="right"]::before { right: 0; }
+
+#board-container.accessibility-mode .squareSide.is-active::before {
+    background: #143642;
+}
+
+#board-container.accessibility-mode .squareSide.is-rounded::before {
+    border-radius: 30%;
+}
+
+.squareCenter:focus-visible,
+.squareSide:focus-visible {
+    outline: 3px solid #A8201A;
+    outline-offset: -3px;
+    z-index: 1;
 }
 
 /* FOOTER */
