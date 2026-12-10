@@ -209,7 +209,7 @@ boardContainer.addEventListener('click', function (event) {
 
 function init() {
     renderIcons();
-    renderBoard(10, 10);
+    renderBoard(5, 5);
     boardContainer.classList.toggle(
         'accessibility-mode',
         largeBoardTargetsButton.getAttribute('aria-pressed') === 'true'
