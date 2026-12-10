@@ -1,7 +1,14 @@
-/* HEADER */
+/* BODY */
+
 body {
     background: #143642;
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
 }
+
+/* HEADER */
 
 #toolbox {
     display: flex;
@@ -10,13 +17,34 @@ body {
     border: 1px solid #ccc;
     justify-content: space-between;
     max-height: 100%;
+    position: relative;
+    margin-bottom: 1rem;
 }
 
 .tool-container {
-    padding: 10px;
+    padding: 5px;
     flex: 1;
     display: grid;
     border: 1px solid #ccc;
+}
+
+#toolbox.is-collapsed {
+    height: 0;
+    min-height: 0;
+    border: 0;
+    background: transparent;
+}
+
+#toolbox.is-collapsed .tool-container {
+    display: none;
+}
+
+#toolbox.is-collapsed #revealToolbarButton {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: auto;
+    transform: none;
 }
 
 .tool-container h1 {
@@ -30,23 +58,24 @@ body {
 .buttonsContainer {
     display: flex;
     justify-content: space-between;
-    margin-top: 5px;
+    margin-top: 0;
     gap: 10px;
-}
-
-#icon-selection-container {
-    display: flex;
-}
-
-.icon-image {
-    width: 50px;
-    height: 50px;
-    object-fit: cover;
-    margin-right: 5px;
 }
 
 #roundEdgesButton {
     border-radius: 20%;
+}
+
+#icon-selection-container {
+    display: grid;
+    grid-template-columns: auto auto auto;
+}
+
+.icon-image {
+    width: 30px;
+    height: 30px;
+    object-fit: cover;
+    margin-right: 5px;
 }
 
 #centerEnableButton[aria-pressed="true"], 
@@ -58,7 +87,23 @@ body {
     color: white;
 }
 
+#icon-selection-container button[aria-pressed="true"] {
+    box-shadow: 0 0 5px #ffffff;
+}
+
+#revealToolbarButton {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    transform: translateY(50%);
+    z-index: 1;
+}
+
 /* MAIN */
+
+main {
+    flex: 1;
+}
 
 /* BOARD and SQUARES */
 
@@ -67,6 +112,9 @@ body {
     grid-template-columns: repeat(var(--board-columns, 3), 40px);
     grid-template-rows: repeat(var(--board-rows, 3), 40px);
     width: max-content;
+    max-width: calc(100vw - 20px);
+    overflow-x: auto;
+    box-sizing: border-box;
     gap: 5px;
     border: 1px solid #ccc;
     background: white;
@@ -88,6 +136,7 @@ body {
 .squareCenter {
     position: absolute;
     inset: 8px;
+    padding: 0;
     border: 0;
     background: transparent;
     cursor: pointer;
@@ -96,7 +145,7 @@ body {
 .squareImage {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: fill;
     pointer-events: none;
 }
 
@@ -155,10 +204,14 @@ footer img {
 }
 
 /* RESPONSIVE */
+
 @media screen and (min-width: 600px) {
+    .tool-container {
+    padding: 10px;
+    }
     .tool-container h1 {
         font-size: 2em;
-        margin: 1em;
+        margin: 0em;
         max-width: 100%;
         }
     footer {

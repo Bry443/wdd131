@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>D&D Mapper</title>
+    <link rel="icon" href="./images/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="./images/DDMapperLogoSquare_192x192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="./images/apple-touch-icon.png">
     <link rel="stylesheet" href="./styles/ddmapper.css" defer>
     <script src="./scripts/ddmapper.js" defer></script>
 </head>
@@ -36,16 +39,14 @@
                     <p>x</p>
                     <input id="boardSizeY" name="boardSizeY" type="number" min="1" max="30" step="1" placeholder="10" required />
                 </div>
-                <button id="setBoardSizeButton">Set Board Size</button>
+                <button id="setBoardSizeButton">Set Size</button>
             </div>
-            <div class="tool-container">
-                <button id="revealToolbarButton">Hide</button>
-            </div>
+            <button id="revealToolbarButton" type="button" aria-expanded="true" aria-controls="toolbox">Hide</button>
         </nav>
     </header>
     <main>
         <div id="board-container">
-
+            <!-- Board is generated here -->
         </div>
     </main>
     <footer>
